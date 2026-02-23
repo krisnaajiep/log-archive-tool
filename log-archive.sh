@@ -24,15 +24,15 @@ fi
 readonly BASEDIR="/var/log"
 readonly ARCHIVEDIR="$HOME/Archives"
 
-printf -v strip "%*s" 80 ""
+readonly STRIP="$(printf '%*s' 80 '')"
 
 archive() {
     echo "Log directories:"
-    echo "${strip// /-}"
+    echo "${STRIP// /-}"
     printf "%s/%s\n" "$BASEDIR" "$@"
 
     printf "\n%s\n" "Archiving to $ARCHIVEDIR"
-    echo "${strip// /-}"
+    echo "${STRIP// /-}"
 
     local archive_file="$ARCHIVEDIR/log_archive_$(date "+%Y%m%d_%H%M%S").tar.gz"
     tar -cvzf "$archive_file" -C "$BASEDIR" "$@"
