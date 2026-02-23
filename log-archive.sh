@@ -9,7 +9,7 @@ fi
 
 # Print help message
 help_message() {
-    echo "Usage: $0 <log-directory>"
+    echo "Usage: $0 DIRECTORY..."
     printf "\n%s\n\n" "Log archive tool for log directories in '/var/log'"
     echo "Options:"
     echo "  -h, --help     Show this help message and exit"
@@ -45,6 +45,11 @@ main() {
     if [[ $# -eq 0 ]]; then
         printf "%s\n\n" "Error: No log directories specified"
         help_message
+        exit 1
+    fi
+
+    if [[ ! -r "$BASEDIR" ]]; then
+        echo "$BASEDIR: You need root permission to read this directory"
         exit 1
     fi
 
